@@ -1,0 +1,70 @@
+{
+  "name": "EW-200 Spot Jammer",
+  "manufacturer": "Tactical EW Systems",
+  "type": "Vehicle-mounted Spot Jammer",
+  "jammer_type": "SPOT",
+  "tx_power_dbm": {
+    "value": 50.0,
+    "source": "DOC",
+    "uncertainty": 1.0,
+    "note": "100 W output, vehicle power"
+  },
+  "frequency_range_mhz": {
+    "min": {"value": 20, "source": "DOC", "uncertainty": 0, "note": "VHF low"},
+    "max": {"value": 1000, "source": "DOC", "uncertainty": 0, "note": "UHF"}
+  },
+  "antenna": {
+    "gain_dbi": {
+      "value": 12.0,
+      "source": "DOC",
+      "uncertainty": 1.5,
+      "note": "High-gain directional Yagi"
+    },
+    "type": "yagi",
+    "beamwidth_deg": {
+      "value": 35,
+      "source": "DOC",
+      "uncertainty": 5,
+      "note": "3 dB beamwidth"
+    },
+    "azimuth_deg": 0
+  },
+  "modes": [
+    {
+      "name": "VHF Spot",
+      "bandwidth_hz": {
+        "value": 25000,
+        "source": "DOC",
+        "uncertainty": 0,
+        "note": "25 kHz — matches voice channel"
+      },
+      "frequency_mhz": {
+        "value": 50,
+        "source": "USER",
+        "uncertainty": 0,
+        "note": "Tuned to target frequency"
+      }
+    },
+    {
+      "name": "UHF Spot",
+      "bandwidth_hz": {
+        "value": 50000,
+        "source": "DOC",
+        "uncertainty": 0,
+        "note": "50 kHz — matches wideband channel"
+      },
+      "frequency_mhz": {
+        "value": 300,
+        "source": "USER",
+        "uncertainty": 0,
+        "note": "Tuned to target frequency"
+      }
+    }
+  ],
+  "default_agl_m": {
+    "value": 5.0,
+    "source": "ASSM",
+    "uncertainty": 2.0,
+    "note": "Vehicle mast, typical deployment"
+  }
+}

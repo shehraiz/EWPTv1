@@ -1,0 +1,70 @@
+{
+  "name": "EW-100 Barrage Jammer",
+  "manufacturer": "Tactical EW Systems",
+  "type": "Manpack Barrage Jammer",
+  "jammer_type": "BARRAGE",
+  "tx_power_dbm": {
+    "value": 43.0,
+    "source": "DOC",
+    "uncertainty": 1.0,
+    "note": "20 W output, datasheet rated"
+  },
+  "frequency_range_mhz": {
+    "min": {"value": 30, "source": "DOC", "uncertainty": 0, "note": "VHF low"},
+    "max": {"value": 512, "source": "DOC", "uncertainty": 0, "note": "UHF high"}
+  },
+  "antenna": {
+    "gain_dbi": {
+      "value": 6.0,
+      "source": "DOC",
+      "uncertainty": 1.5,
+      "note": "Log-periodic, broadband"
+    },
+    "type": "log-periodic",
+    "beamwidth_deg": {
+      "value": 60,
+      "source": "DOC",
+      "uncertainty": 10,
+      "note": "3 dB beamwidth"
+    },
+    "azimuth_deg": 0
+  },
+  "modes": [
+    {
+      "name": "VHF Barrage",
+      "bandwidth_hz": {
+        "value": 5000000,
+        "source": "DOC",
+        "uncertainty": 0,
+        "note": "5 MHz barrage bandwidth"
+      },
+      "frequency_mhz": {
+        "value": 50,
+        "source": "USER",
+        "uncertainty": 0,
+        "note": "Tuned to target frequency"
+      }
+    },
+    {
+      "name": "UHF Barrage",
+      "bandwidth_hz": {
+        "value": 10000000,
+        "source": "DOC",
+        "uncertainty": 0,
+        "note": "10 MHz barrage bandwidth"
+      },
+      "frequency_mhz": {
+        "value": 300,
+        "source": "USER",
+        "uncertainty": 0,
+        "note": "Tuned to target frequency"
+      }
+    }
+  ],
+  "default_agl_m": {
+    "value": 3.0,
+    "source": "ASSM",
+    "uncertainty": 1.0,
+    "note": "Tripod mount, typical field deployment"
+  }
+}

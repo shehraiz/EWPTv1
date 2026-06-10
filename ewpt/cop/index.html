@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EWPT — Electronic Warfare Planning Tool</title>
+<link rel="stylesheet" href="vendor/leaflet/css/leaflet.css">
+<link rel="stylesheet" href="css/ewpt.css">
+</head>
+<body>
+<div id="app">
+  <!-- Sidebar -->
+  <div id="sidebar">
+    <div class="sidebar-header">
+      <h1>EWPT</h1>
+      <p class="subtitle">Electronic Warfare Planning</p>
+    </div>
+
+    <!-- Node list -->
+    <div class="panel">
+      <div class="panel-header">
+        <span>Nodes</span>
+        <div class="btn-group">
+          <button id="btn-add-radio" class="btn btn-sm btn-green" title="Add radio node">+ Radio</button>
+          <button id="btn-add-jammer" class="btn btn-sm btn-red" title="Add jammer node">+ Jammer</button>
+        </div>
+      </div>
+      <div id="node-list" class="node-list"></div>
+    </div>
+
+    <!-- Node editor (shown when node selected) -->
+    <div id="node-editor" class="panel" style="display:none">
+      <div class="panel-header">
+        <span id="editor-title">Edit Node</span>
+        <button id="btn-delete-node" class="btn btn-sm btn-red">Delete</button>
+      </div>
+      <div id="editor-content"></div>
+    </div>
+
+    <!-- Analysis controls -->
+    <div class="panel">
+      <div class="panel-header">Analysis</div>
+      <div class="form-group">
+        <label>Environment</label>
+        <select id="sel-environment">
+          <option value="0">Open / Rural (0 dB)</option>
+          <option value="5">Suburban (5 dB)</option>
+          <option value="10">Urban (10 dB)</option>
+          <option value="15">Dense Urban (15 dB)</option>
+          <option value="20">Forest (20 dB)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Waveform Target</label>
+        <select id="sel-waveform">
+          <option value="acnr_ff_voice">ACNR FF Voice</option>
+          <option value="acnr_fh_voice">ACNR FH Voice</option>
+          <option value="fixed_voice">Fixed-Freq Voice</option>
+          <option value="fh_voice_slow">FH Voice (slow)</option>
+          <option value="fh_voice_fast">FH Voice (fast)</option>
+          <option value="dsss">DSSS</option>
+          <option value="nbnr_data">NBNR Data</option>
+          <option value="wbnr_data">WBNR Data</option>
+        </select>
+      </div>
+      <button id="btn-run-network" class="btn btn-full btn-primary">Run Network Analysis</button>
+      <div id="run-status" class="status-msg"></div>
+    </div>
+
+    <!-- Results -->
+    <div id="results-panel" class="panel" style="display:none">
+      <div class="panel-header">Results</div>
+      <div id="results-content"></div>
+    </div>
+
+    <!-- Library manager -->
+    <div class="panel">
+      <div class="panel-header">
+        <span>Library</span>
+        <button id="btn-manage-library" class="btn btn-sm">Manage</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map -->
+  <div id="map"></div>
+
+  <!-- Budget panel (floating, shown on link click) -->
+  <div id="budget-panel" class="floating-panel" style="display:none">
+    <div class="panel-header">
+      <span id="budget-title">J/S Budget</span>
+      <button id="btn-close-budget" class="btn-close">&times;</button>
+    </div>
+    <div id="budget-content"></div>
+  </div>
+
+  <!-- Library manager modal -->
+  <div id="library-modal" class="modal" style="display:none">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Equipment Library</h2>
+        <button id="btn-close-library" class="btn-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="radios">Radios</button>
+          <button class="tab-btn" data-tab="jammers">Jammers</button>
+        </div>
+        <div id="library-radios" class="tab-content active"></div>
+        <div id="library-jammers" class="tab-content"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/leaflet/js/leaflet.js"></script>
+<script src="js/ewpt.js"></script>
+</body>
+</html>

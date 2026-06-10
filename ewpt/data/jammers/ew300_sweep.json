@@ -1,0 +1,67 @@
+{
+  "name": "EW-300 Sweep Jammer",
+  "manufacturer": "Tactical EW Systems",
+  "type": "Manpack Sweep Jammer",
+  "jammer_type": "SWEEP",
+  "tx_power_dbm": {
+    "value": 43.0,
+    "source": "DOC",
+    "uncertainty": 1.0,
+    "note": "20 W output"
+  },
+  "frequency_range_mhz": {
+    "min": {"value": 30, "source": "DOC", "uncertainty": 0, "note": "VHF low"},
+    "max": {"value": 512, "source": "DOC", "uncertainty": 0, "note": "UHF high"}
+  },
+  "antenna": {
+    "gain_dbi": {
+      "value": 3.0,
+      "source": "DOC",
+      "uncertainty": 1.5,
+      "note": "Whip antenna, near-omnidirectional"
+    },
+    "type": "whip",
+    "beamwidth_deg": {
+      "value": 360,
+      "source": "DOC",
+      "uncertainty": 0,
+      "note": "Omnidirectional"
+    },
+    "azimuth_deg": 0
+  },
+  "modes": [
+    {
+      "name": "VHF Sweep",
+      "bandwidth_hz": {
+        "value": 25000,
+        "source": "DOC",
+        "uncertainty": 0,
+        "note": "25 kHz instantaneous BW"
+      },
+      "sweep_range_hz": {
+        "value": 5000000,
+        "source": "DOC",
+        "uncertainty": 0,
+        "note": "5 MHz sweep range"
+      },
+      "sweep_rate_hz": {
+        "value": 100,
+        "source": "DOC",
+        "uncertainty": 0,
+        "note": "100 sweeps/sec"
+      },
+      "frequency_mhz": {
+        "value": 50,
+        "source": "USER",
+        "uncertainty": 0,
+        "note": "Center frequency"
+      }
+    }
+  ],
+  "default_agl_m": {
+    "value": 2.0,
+    "source": "ASSM",
+    "uncertainty": 0.5,
+    "note": "Manpack height"
+  }
+}

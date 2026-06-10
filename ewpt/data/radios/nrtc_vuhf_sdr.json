@@ -1,0 +1,104 @@
+{
+  "name": "NRTC V/UHF SDR",
+  "manufacturer": "NRTC",
+  "type": "Manpack SDR",
+  "tx_power_dbm": {
+    "value": 40.0,
+    "source": "DOC",
+    "uncertainty": 1.0,
+    "note": "10 W, datasheet rated"
+  },
+  "noise_figure_db": {
+    "value": 10.0,
+    "source": "DERV",
+    "uncertainty": 2.0,
+    "note": "NF calibrated from -116 dBm sensitivity at 25 kHz BW"
+  },
+  "sensitivity_dbm": {
+    "value": -116.0,
+    "source": "DOC",
+    "uncertainty": 2.0,
+    "note": "ACNR FF voice, 25 kHz BW"
+  },
+  "antenna_gain_dbi": {
+    "value": 2.0,
+    "source": "ASSM",
+    "uncertainty": 2.0,
+    "note": "2m whip, typical VHF gain"
+  },
+  "waveforms": [
+    {
+      "name": "ACNR FF Voice",
+      "bandwidth_hz": {
+        "value": 25000,
+        "source": "DOC",
+        "uncertainty": 0,
+        "note": "25 kHz channel"
+      },
+      "sensitivity_dbm": {
+        "value": -116.0,
+        "source": "DOC",
+        "uncertainty": 2.0,
+        "note": "Datasheet"
+      },
+      "aj_type": "none",
+      "processing_gain_db": 0.0,
+      "js_threshold_db": 0.0
+    },
+    {
+      "name": "ACNR FH Voice",
+      "bandwidth_hz": {
+        "value": 25000,
+        "source": "DOC",
+        "uncertainty": 0,
+        "note": "25 kHz per hop"
+      },
+      "sensitivity_dbm": {
+        "value": -114.0,
+        "source": "DOC",
+        "uncertainty": 2.0,
+        "note": "Slight sensitivity penalty for FH"
+      },
+      "aj_type": "fh",
+      "hop_rate_hz": 500,
+      "processing_gain_db": 15.0,
+      "js_threshold_db": 3.0
+    },
+    {
+      "name": "NBNR Data",
+      "bandwidth_hz": {
+        "value": 12500,
+        "source": "DOC",
+        "uncertainty": 0,
+        "note": "12.5 kHz channel"
+      },
+      "sensitivity_dbm": {
+        "value": -119.0,
+        "source": "DOC",
+        "uncertainty": 2.0,
+        "note": "Narrowband data sensitivity"
+      },
+      "aj_type": "none",
+      "processing_gain_db": 0.0,
+      "js_threshold_db": -3.0
+    },
+    {
+      "name": "WBNR Data",
+      "bandwidth_hz": {
+        "value": 500000,
+        "source": "DOC",
+        "uncertainty": 0,
+        "note": "500 kHz channel"
+      },
+      "sensitivity_dbm": {
+        "value": -103.0,
+        "source": "DOC",
+        "uncertainty": 2.0,
+        "note": "Wideband data sensitivity"
+      },
+      "aj_type": "none",
+      "processing_gain_db": 0.0,
+      "js_threshold_db": 3.0
+    }
+  ]
+}
